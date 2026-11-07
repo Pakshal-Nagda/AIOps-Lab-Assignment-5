@@ -75,3 +75,14 @@ What are two ways a running service could pick up the new version without droppi
     `target_ongoing_requests=5` ensures that the model scales up before latency spikes from queueing and maintains the target p95 latency.  
     `max_replicas=3` ensures that the maximum CPU usage is $0.5\times3 + 0.5 = 2$.  
     `delay` is not modeled explicitly as it depends on the host device.
+
+## Part D: Smoke test and abort criteria
+I would monitor the following 4 criteria on a rolling window of say 5 minutes to automatically halt the 10% canary rollout of v2 in production:
+1. **Error rate spike**: HTTP 5xx rate spikes on candidate arm for more than say, 5%.
+2. **Latency degradation**: p95 latency exceeds the default (say 80 ms).
+3. **Model degradation**: The model's MAE (computed on the model's actual predictions once the ground truth value gets known) increases by say 25%.
+4. **Resource saturation**: CPU utilisation of the candidate deployment replicas increases by over say 80%.
+
+## Machine description
+All experiments were done on an Ubuntu Linux machine with 16 GB ram and 16 cpu cores, although most experiments were run with 1 or 2 workers only, as specified in those parts itself.  
+All reported results as based on what was tested on my machine. The numbers may vary on different machines.

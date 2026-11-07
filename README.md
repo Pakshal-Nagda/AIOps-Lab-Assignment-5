@@ -44,6 +44,15 @@
 
     python partC/verify_ray.py                                  # Verify that eta_ray.py works as expected
 
+### Part D: Smoke test and abort criteria
+
+    # Start the app from Part A
+    uvicorn partA.eta_app:app
+
+    # Run smoke test
+    python partD/smoke_eta.py --url http://localhost:8000/v1/models/eta:predict --expect-version v1 --max-p95-ms <max-p95-based-on-your-device>
+
+
 ## Reference for evaluation (for TAs)
 - A1) The FastAPI service with all the requirements has been implemented at [partA/eta_app.py](partA/eta_app.py).
 - A2) 11 tests have been designed in [partA/test_eta_app.py](partA/test_eta_app.py).
@@ -54,6 +63,7 @@
 - C1) The app with all the requirements is implemented in [partC/eta_ray.py](partC/eta_ray.py).
 - C2) The verification script is designed in [partC/verify_ray.py](partC/verify_ray.py) for the end-to-end verification of starting the app and running all 5 checks on it.
 - C3) Short answers are answered in [REPORT.md](REPORT.md).
+- D1) 5 tests designed in [partD/smoke_eta.py](partD/smoke_eta.py) and abort criteria answered in [REPORT.md](REPORT.md).
 
 ## LLM Usage Disclosure
 Gemini was used significantly for coding since I am not very comfortable with FastAPI syntax. ChatGPT was used to resolve minor conceptual doubts. I take ownership of all code submitted and confirm that the report has been written by me only.
