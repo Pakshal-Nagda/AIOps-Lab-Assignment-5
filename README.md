@@ -40,6 +40,10 @@
 
     python partB/shadow_eta.py                                  # Shadow comparison
 
+### Part C: Ray Serve: a sticky canary
+
+    python partC/verify_ray.py                                  # Verify that eta_ray.py works as expected
+
 ## Reference for evaluation (for TAs)
 - A1) The FastAPI service with all the requirements has been implemented at [partA/eta_app.py](partA/eta_app.py).
 - A2) 11 tests have been designed in [partA/test_eta_app.py](partA/test_eta_app.py).
@@ -47,7 +51,9 @@
 - B1) The custom pyfunc implementation is done in [partB/eta_mlflow.py](partB/eta_mlflow.py) satisfying all reuirements. The MLFlow registry table has been attached in [REPORT.md](REPORT.md).
 - B2) `decide()` and `promotion_gate()` functions have been implemented in [partB/eta_mlflow.py](partB/eta_mlflow.py), 6 boundary-aware tests have been designed in [partB/test_gate.py](partB/test_gate.py) and the outputs are logged in [partB/gate_output.txt](partB/gate_output.txt).
 - B3) Identical requests to both models are sent using [partB/shadow_eta.py](partB/shadow_eta.py), its outputs are logged in [partB/shadow_output.txt](partB/shadow_output.txt) and the conceptual questions have been answered in [REPORT.md](REPORT.md).
-
+- C1) The app with all the requirements is implemented in [partC/eta_ray.py](partC/eta_ray.py).
+- C2) The verification script is designed in [partC/verify_ray.py](partC/verify_ray.py) for the end-to-end verification of starting the app and running all 5 checks on it.
+- C3) Short answers are answered in [REPORT.md](REPORT.md).
 
 ## LLM Usage Disclosure
 Gemini was used significantly for coding since I am not very comfortable with FastAPI syntax. ChatGPT was used to resolve minor conceptual doubts. I take ownership of all code submitted and confirm that the report has been written by me only.

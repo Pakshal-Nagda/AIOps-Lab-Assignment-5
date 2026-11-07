@@ -49,9 +49,11 @@ Candidate is not fit to be promoted (min_rel_gain=0.60)
 The output is visible at [partB/gate_output.txt](partB/gate_output.txt)
 
 ### B3. Shadow Comparison
-(i) Mean absolute difference: 9.48 mins
-(ii) Requests differing by > 10 mins: 35.0%
+(i) Mean absolute difference: 9.48 mins  
+(ii) Requests differing by > 10 mins: 35.0%  
 (iii) Prod p95 latency: 12.52 ms, Candidate p95 latency: 14.44 ms
+
+The output is visible at [partB/shadow_output.txt](partB/shadow_output.txt)
 
 Although the candidate passes the promotion gate test for min_rel_gain=0.03, the fact that the mean absolute difference is 9.48 mins and that 35% of the requests have > 10 mins difference denotes a significant change in model behaviour. This may be bad if not tested on other experiments. Hence, my verdict is to **NOT to promote**.
 
@@ -61,3 +63,15 @@ An MLFlow server loads a model artifact into its memory only once at startup, he
 What are two ways a running service could pick up the new version without dropping requests?  
 1) Use a blue-green deployment where traffic is dynamically balanced at the load balancer level only after the container is fully up.
 2) Implement dynamic reloading within the application itself, where a background thread polls the registry and swaps the model reference while temporarily holding incoming requests.
+
+## Part C: Ray Serve: a sticky canary
+### C3. Short Answers
+1. *Why not Python's built-in `hash()`?*  
+    Python's built-in `hash()` uses a random salt that changes every time a new python process starts. So if a Ray router replica crashes and restarts or if traffic hits a different worker, the hash for the same customer changes and breaks the stickiness.
+2. *Why stickiness matters?*  
+    - **For the product**: A customer repeatedly checking app shouldn't suddenly see ETA algorithm suddenly changing and causing irregularities in the expected delivery time.
+    - **For the experiment**: If a customer has unexpectedly seen both algorithms during training data curation, their behavorial data is polluted now and we cannot reliably test the performance of the two models.
+3. *Autoscaling parameters justification*  
+    `target_ongoing_requests=5` ensures that the model scales up before latency spikes from queueing and maintains the target p95 latency.  
+    `max_replicas=3` ensures that the maximum CPU usage is $0.5\times3 + 0.5 = 2$.  
+    `delay` is not modeled explicitly as it depends on the host device.
