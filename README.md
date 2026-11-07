@@ -65,5 +65,7 @@
 - C3) Short answers are answered in [REPORT.md](REPORT.md).
 - D1) 5 tests designed in [partD/smoke_eta.py](partD/smoke_eta.py) and abort criteria answered in [REPORT.md](REPORT.md).
 
+The video recording of the entire working demo is available [here](https://drive.google.com/file/d/1C4vMTzb8_-HbSPi-q6O2j5UbtHLGEZzY/view?usp=drive_link).
+
 ## LLM Usage Disclosure
 Gemini was used significantly for coding since I am not very comfortable with FastAPI syntax. ChatGPT was used to resolve minor conceptual doubts. I take ownership of all code submitted and confirm that the report has been written by me only.
