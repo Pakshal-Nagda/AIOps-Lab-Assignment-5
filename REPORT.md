@@ -36,3 +36,28 @@ This approximately doubles the serving capacity, especially for higher concurren
 
 ### 5. Why p95/p99 instead of mean?
 p95/p99 captures the app's worst-case performance. Average measures like mean/median are dominated by the majority latencies which are relatively smaller and hide the worst case latencies faced by users.
+
+## Part B: MLflow: registry, gate and shadow
+
+### B1. MLFlow Registry Table
+![Model Registry Screenshot](images/registry.png)
+
+### B2. Gate Output
+Candidate can be promoted to production (min_rel_gain=0.03)  
+Candidate is not fit to be promoted (min_rel_gain=0.60)
+
+The output is visible at [partB/gate_output.txt](partB/gate_output.txt)
+
+### B3. Shadow Comparison
+(i) Mean absolute difference: 9.48 mins
+(ii) Requests differing by > 10 mins: 35.0%
+(iii) Prod p95 latency: 12.52 ms, Candidate p95 latency: 14.44 ms
+
+Although the candidate passes the promotion gate test for min_rel_gain=0.03, the fact that the mean absolute difference is 9.48 mins and that 35% of the requests have > 10 mins difference denotes a significant change in model behaviour. This may be bad if not tested on other experiments. Hence, my verdict is to **NOT to promote**.
+
+Why does moving an alias not change what an already running server returns?  
+An MLFlow server loads a model artifact into its memory only once at startup, hence moving an MLFlow alias does not alter what an already running server returns.
+
+What are two ways a running service could pick up the new version without dropping requests?  
+1) Use a blue-green deployment where traffic is dynamically balanced at the load balancer level only after the container is fully up.
+2) Implement dynamic reloading within the application itself, where a background thread polls the registry and swaps the model reference while temporarily holding incoming requests.

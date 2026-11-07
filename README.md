@@ -12,7 +12,7 @@
 ### Part A: REST Service
 
     uvicorn partA.eta_app:app                   # Start the app at 127.0.0.1:8000 (in a separate terminal)
-    python -m pytest partA/test_eta_app.py      # Run unit tests
+    pytest partA/test_eta_app.py                # Run unit tests
 
     # 1. Run load test
     python load_test.py --url http://localhost:8000/v1/models/eta:predict \
@@ -28,10 +28,26 @@
     # 4. Double capacity on this device
     uvicorn partA.eta_app:app --workers 2
 
+### Part B: MLflow: registry, gate and shadow
+
+    mlflow server --backend-store-uri sqlite:///mlflow.db       # Start mlflow server
+    python partB/eta_mlflow.py                                  # Register models and decide promotion of cand
+    pytest partB/test_gate.py                                   # Test decide() function
+
+    # Serve models
+    mlflow models serve -m "models:/eta-model@prod" -p 5101 --env-manager local
+    mlflow models serve -m "models:/eta-model@candidate" -p 5102 --env-manager local
+
+    python partB/shadow_eta.py                                  # Shadow comparison
+
 ## Reference for evaluation (for TAs)
-- A1) The FastAPI service with all the requirements has been implemented at [partA/eta_app.py](partA/eta_app.py)
-- A2) 11 tests have been designed in [partA/test_eta_app.py](partA/test_eta_app.py)
-- A3) Load test results stored in [partA/loadtest_results.json](partA/loadtest_results.json), experimental and conceptual questions answered in [REPORT.md](REPORT.md)
+- A1) The FastAPI service with all the requirements has been implemented at [partA/eta_app.py](partA/eta_app.py).
+- A2) 11 tests have been designed in [partA/test_eta_app.py](partA/test_eta_app.py).
+- A3) Load test results stored in [partA/loadtest_results.json](partA/loadtest_results.json), experimental and conceptual questions answered in [REPORT.md](REPORT.md).
+- B1) The custom pyfunc implementation is done in [partB/eta_mlflow.py](partB/eta_mlflow.py) satisfying all reuirements. The MLFlow registry table has been attached in [REPORT.md](REPORT.md).
+- B2) `decide()` and `promotion_gate()` functions have been implemented in [partB/eta_mlflow.py](partB/eta_mlflow.py), 6 boundary-aware tests have been designed in [partB/test_gate.py](partB/test_gate.py) and the outputs are logged in [partB/gate_output.txt](partB/gate_output.txt).
+- B3) Identical requests to both models are sent using [partB/shadow_eta.py](partB/shadow_eta.py), its outputs are logged in [partB/shadow_output.txt](partB/shadow_output.txt) and the conceptual questions have been answered in [REPORT.md](REPORT.md).
+
 
 ## LLM Usage Disclosure
 Gemini was used significantly for coding since I am not very comfortable with FastAPI syntax. ChatGPT was used to resolve minor conceptual doubts. I take ownership of all code submitted and confirm that the report has been written by me only.

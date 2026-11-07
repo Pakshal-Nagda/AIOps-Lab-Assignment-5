@@ -1,0 +1,3 @@
+(i) Mean absolute difference: 9.48 mins
+(ii) Requests differing by > 10 mins: 35.0%
+(iii) Prod p95 latency: 12.52 ms, Candidate p95 latency: 14.44 ms

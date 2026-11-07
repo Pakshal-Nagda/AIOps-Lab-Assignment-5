@@ -80,7 +80,7 @@ def metrics():
 @app.post("/v1/models/eta:predict")
 def predict(req: PredictRequest, request: Request):
     try:
-        df = pd.DataFrame([inst.dict() for inst in req.instances])[features_cols]
+        df = pd.DataFrame([inst.model_dump() for inst in req.instances])[features_cols]
         preds = model.predict(df)
         preds = [round(float(p), 1) for p in preds]
         return {"predictions": preds, "model_version": model_version, "request_id": request.state.req_id}

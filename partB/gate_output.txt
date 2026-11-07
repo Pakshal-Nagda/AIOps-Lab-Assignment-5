@@ -1,0 +1,2 @@
+Candidate can be promoted to production (min_rel_gain=0.03)
+Candidate is not fit to be promoted (min_rel_gain=0.60)
